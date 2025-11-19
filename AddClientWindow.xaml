@@ -1,0 +1,46 @@
+<Window x:Class="OrenburgEnergoApp.AddClientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить клиента" Height="620" Width="400" Background="AliceBlue" ResizeMode="NoResize">
+    <Grid Margin="10">
+        <StackPanel>
+            <TextBlock Text="ФИО потребителя или название организации:"/>
+            <TextBox Name="FullNameTextBox"/>
+
+            <TextBlock Text="Тип потребителя:" Margin="0,10,0,0"/>
+            <ComboBox Name="ConsumerTypeComboBox">
+                <ComboBoxItem Content="Физлицо"/>
+                <ComboBoxItem Content="Юрлицо"/>
+            </ComboBox>
+
+            <TextBlock Text="Номер потребителя (ИНН):" Margin="0,10,0,0"/>
+            <TextBox Name="INNTextBox"/>
+
+            <TextBlock Text="Адрес:"/>
+            <TextBox Name="AddressTextBox"/>
+
+            <TextBlock Text="Телефон:"/>
+            <TextBox Name="PhoneTextBox"/>
+
+            <TextBlock Text="Лицевой счёт:"/>
+            <TextBox Name="AccountNumberTextBox"/>
+
+            <TextBlock Text="Тариф (выбрать):"/>
+            <ComboBox Name="TariffComboBox"/>
+
+            <TextBlock Text="Начислено (кВт·ч):"/>
+            <TextBox Name="EnergyUsedTextBox" TextChanged="RecalculateTotal"/>
+
+            <TextBlock Text="Начислено (₽):"/>
+            <TextBox Name="TotalAmountTextBox" IsReadOnly="True"/>
+
+            <TextBlock Text="Оплачено (₽):"/>
+            <TextBox Name="PaidTextBox"/>
+
+            <TextBlock Text="Месяц начисления:"/>
+            <DatePicker Name="BillingMonthPicker"/>
+
+            <Button Content="Сохранить" Click="SaveButton_Click" Margin="0,10,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

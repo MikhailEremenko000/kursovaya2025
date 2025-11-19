@@ -1,0 +1,32 @@
+<Window x:Class="OrenburgEnergoApp.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель администратора" Height="500" Width="900" ResizeMode="NoResize" Background="AntiqueWhite">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" Height="450" Name="MainTabControl">
+            <TabItem Header="Сотрудники">
+                <StackPanel Margin="5">
+                    <DataGrid Name="UsersDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,10" SelectionChanged="UsersDataGrid_SelectionChanged"/>
+                    <Button Content="Удалить выбранного сотрудника" Width="200" Click="DeleteUser_Click"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Потребители">
+                <DataGrid Name="ConsumersDataGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ConsumerID" Binding="{Binding ConsumerID}" />
+                        <DataGridTextColumn Header="FullName" Binding="{Binding FullName}" />
+                        <DataGridTextColumn Header="ConsumerType" Binding="{Binding ConsumerType}" />
+                        <DataGridTextColumn Header="INN" Binding="{Binding INN}" />
+                        <DataGridTextColumn Header="Address" Binding="{Binding Address}" />
+                        <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

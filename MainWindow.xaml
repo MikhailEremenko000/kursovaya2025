@@ -1,0 +1,28 @@
+<Window x:Class="OrenburgEnergoApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OrenburgEnergoApp (Еременко Михаил 3пк1 курсовой проект)" Height="450" Width="900" Background="AntiqueWhite"
+        ResizeMode="NoResize" Icon="/Безымянный.png">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Label Content="Фильтрация:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox Name="FilterComboBox" Width="150" Margin="0,0,10,0">
+                <ComboBoxItem Content="По ФИО"/>
+                <ComboBoxItem Content="По лицевому счёту"/>
+            </ComboBox>
+            <TextBox Name="FilterTextBox" Width="134" Margin="0,0,10,0"/>
+            <Button Name="FilterButton" Content="Найти" Width="51" Click="FilterButton_Click"/>
+            <Button Name="ResetButton" Content="Сброс" Width="43" Margin="10,0,0,0" Click="ResetButton_Click"/>
+            <Button Content="Добавить клиента" Width="106" Margin="10,0,0,0" Click="AddClientButton_Click"/>
+            <Button Content="Удалить клиента" Width="103" Margin="10,0,0,0" Click="DeleteClientButton_Click"/>
+            <Button Content="Экспорт в Excel" Width="103" Margin="10,0,0,0" Click="Button_Click"/>
+        </StackPanel>
+
+        <DataGrid Name="ConsumersDataGrid" Grid.Row="1" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Single"/>
+    </Grid>
+</Window>
